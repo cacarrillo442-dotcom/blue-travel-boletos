@@ -29,8 +29,15 @@
     const eq = r.equipaje || {};
     const marcado = [];
     if (eq.personal && marcar('qEqPersonal', true)) marcado.push('artículo personal');
-    if (eq.mano && marcar('qEqMano', true)) marcado.push('equipaje de mano');
-    if (eq.bodega && marcar('qEqBodega', true)) marcado.push('equipaje de bodega');
+    // El peso solo se pone si es una de las opciones del menu.
+    const peso = (id, kg) => {
+      const sel = el(id);
+      if (kg && sel && [...sel.options].some((o) => o.value === String(kg))) poner(id, String(kg), 'change');
+    };
+    if (eq.mano && marcar('qEqMano', true)) marcado.push(`equipaje de mano${eq.manoKg ? ` (${eq.manoKg} kg)` : ''}`);
+    if (eq.mano) peso('qEqManoKg', eq.manoKg);
+    if (eq.bodega && marcar('qEqBodega', true)) marcado.push(`equipaje de bodega${eq.bodegaKg ? ` (${eq.bodegaKg} kg)` : ''}`);
+    if (eq.bodega) peso('qEqBodegaKg', eq.bodegaKg);
     if (marcado.length) puesto.push(marcado.join(', '));
   }
 

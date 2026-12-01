@@ -360,8 +360,12 @@
       // incluye" o "sin" se salta, para no marcar una maleta que no esta.
       if (!/no incluye|no incluido|\bsin\b|not included|no permite|cargo adicional|con costo/.test(n)) {
         if (/articulo personal|bolso|mochila pequena|personal item/.test(n)) r.equipaje.personal = true;
-        if (/equipaje de mano|maleta de mano|carry.?on|cabina/.test(n)) r.equipaje.mano = true;
-        if (/equipaje de bodega|bodega|documentad|facturad|checked bag|maleta de 2[03]|\d\s*maletas?\b(?! de mano)/.test(n)) r.equipaje.bodega = true;
+        // El peso, si viene en el mismo renglon ("maleta documentada de 15 kg").
+        const kg = n.match(/(\d{1,2})\s*(?:kg|kilos?)\b/);
+        const esMano = /equipaje de mano|maleta de mano|carry.?on|cabina/.test(n);
+        const esBodega = /equipaje de bodega|bodega|documentad|facturad|checked bag|maleta de (1[05]|2[0-5]|32)|\d\s*maletas?\b(?! de mano)/.test(n);
+        if (esMano) { r.equipaje.mano = true; if (kg && !esBodega) r.equipaje.manoKg = Number(kg[1]); }
+        if (esBodega) { r.equipaje.bodega = true; if (kg && !esMano) r.equipaje.bodegaKg = Number(kg[1]); }
       }
       const regimen = l.match(REGIMEN);
       if (regimen && !r.regimen) r.regimen = regimen[1].charAt(0).toUpperCase() + regimen[1].slice(1).toLowerCase();

@@ -5035,3 +5035,19 @@ body.barra-plegada .sidebar-nav .tab-btn.tab-sub::after {
   padding: 2px 4px;
 }
 
+/* Equipaje con peso: la casilla y, al lado, el peso de esa maleta. */
+.equipaje-row { align-items: center; }
+
+.equipaje-opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.equipaje-peso {
+  width: auto;
+  min-width: 82px;
+  padding: 6px 28px 6px 10px;
+  font-size: 0.85rem;
+}
+

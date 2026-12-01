@@ -697,8 +697,8 @@ function generatePDF(data) {
   // Luggage
   ensureSpace(8);
   drawLuggageBadge(doc, MARGIN, y, 'Artículo personal', data.luggage.personal);
-  drawLuggageBadge(doc, MARGIN + 60, y, 'Equipaje de mano (10 kg)', data.luggage.mano);
-  drawLuggageBadge(doc, MARGIN + 130, y, 'Equipaje de bodega (23 kg)', data.luggage.bodega);
+  drawLuggageBadge(doc, MARGIN + 60, y, `Equipaje de mano (${pesoMano(data.luggage)} kg)`, data.luggage.mano);
+  drawLuggageBadge(doc, MARGIN + 130, y, `Equipaje de bodega (${pesoBodega(data.luggage)} kg)`, data.luggage.bodega);
   y += 12;
 
   // Flights
@@ -771,11 +771,45 @@ function buildPaymentText() {
   return PAYMENT_METHOD_LABELS[method] || '';
 }
 
+// El peso cambia segun la aerolinea: Avianca da 10 kg de mano y 23 kg de
+// bodega, Volaris y otras de bajo costo dan otros. Los boletos guardados
+// antes de poder elegirlo no traen el peso y quedan con 10 y 23, que era lo
+// que decia el boleto entonces.
+function pesoMano(luggage) { return Number(luggage && luggage.manoKg) || 10; }
+function pesoBodega(luggage) { return Number(luggage && luggage.bodegaKg) || 23; }
+
+function leerEquipaje(prefijo) {
+  const el = (id) => document.getElementById(prefijo + id);
+  return {
+    personal: el('Personal').checked,
+    mano: el('Mano').checked,
+    bodega: el('Bodega').checked,
+    manoKg: Number(el('ManoKg').value) || 10,
+    bodegaKg: Number(el('BodegaKg').value) || 23,
+  };
+}
+
+// Elegir un peso es querer esa maleta: se marca sola.
+['eq', 'qEq'].forEach((prefijo) => {
+  ['Mano', 'Bodega'].forEach((tipo) => {
+    const peso = document.getElementById(`${prefijo}${tipo}Kg`);
+    const casilla = document.getElementById(`${prefijo}${tipo}`);
+    if (peso && casilla) {
+      peso.addEventListener('change', () => {
+        if (!casilla.checked) {
+          casilla.checked = true;
+          casilla.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    }
+  });
+});
+
 function luggageSummary(luggage) {
   const items = [];
   if (luggage.personal) items.push('artículo personal');
-  if (luggage.mano) items.push('equipaje de mano (10 kg)');
-  if (luggage.bodega) items.push('equipaje de bodega (23 kg)');
+  if (luggage.mano) items.push(`equipaje de mano (${pesoMano(luggage)} kg)`);
+  if (luggage.bodega) items.push(`equipaje de bodega (${pesoBodega(luggage)} kg)`);
   return items.length ? items.join(' + ') : 'no incluido';
 }
 
@@ -1070,11 +1104,7 @@ function collectTicketData() {
     bookingRef: document.getElementById('bookingRef').value.trim(),
     ticketNumber: document.getElementById('ticketNumber').value.trim(),
     passengers,
-    luggage: {
-      personal: document.getElementById('eqPersonal').checked,
-      mano: document.getElementById('eqMano').checked,
-      bodega: document.getElementById('eqBodega').checked,
-    },
+    luggage: leerEquipaje('eq'),
     ida: readFlightBlock(idaContainer),
     hasReturn: document.getElementById('hasReturn').checked,
     regreso: readFlightBlock(regresoContainer),
@@ -1093,11 +1123,7 @@ function collectTicketRaw() {
     contactPhone: document.getElementById('ticketContactPhone').value.trim(),
     passengers: Array.from(passengersContainer.querySelectorAll('.p-name'))
       .map(i => i.value.trim()).filter(Boolean),
-    luggage: {
-      personal: document.getElementById('eqPersonal').checked,
-      mano: document.getElementById('eqMano').checked,
-      bodega: document.getElementById('eqBodega').checked,
-    },
+    luggage: leerEquipaje('eq'),
     ida: readFlightRaw(idaContainer),
     hasReturn: document.getElementById('hasReturn').checked,
     regreso: readFlightRaw(regresoContainer),
@@ -1173,6 +1199,8 @@ window.fillTicketForm = function fillTicketForm(raw) {
   document.getElementById('eqPersonal').checked = !!eq.personal;
   document.getElementById('eqMano').checked = !!eq.mano;
   document.getElementById('eqBodega').checked = !!eq.bodega;
+  document.getElementById('eqManoKg').value = String(pesoMano(eq));
+  document.getElementById('eqBodegaKg').value = String(pesoBodega(eq));
 
   fillFlightBlock(idaContainer, raw.ida);
   const hasReturn = !!raw.hasReturn;
@@ -1456,11 +1484,7 @@ function collectQuoteFields() {
     returnEscalas: leerEscalasPorId('qReturn'),
     returnEscalaTiempo: document.getElementById('qReturnEscalaTiempo').value.trim(),
     returnEscalaLugar: document.getElementById('qReturnEscalaLugar').value,
-    luggage: {
-      personal: document.getElementById('qEqPersonal').checked,
-      mano: document.getElementById('qEqMano').checked,
-      bodega: document.getElementById('qEqBodega').checked,
-    },
+    luggage: leerEquipaje('qEq'),
     itineraryNotes: document.getElementById('qItineraryNotes').value.trim(),
     price: String(leerTarifas().total),
     currency: document.getElementById('qCurrency').value,
