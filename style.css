@@ -5051,3 +5051,131 @@ body.barra-plegada .sidebar-nav .tab-btn.tab-sub::after {
   font-size: 0.85rem;
 }
 
+/* ---------- Temporada de Navidad (1 dic - 6 ene) ----------
+   Lo prende assets/navidad.js poniendo la clase .navidad en <html>. Fuera de
+   temporada, o apagado desde el menu, nada de esto aplica. Es decoracion:
+   nieve suave en Inicio y en la entrada, una guirnalda de luces y la cuenta
+   regresiva bajo el saludo. */
+
+.nieve {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nieve span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+  animation-name: nieve-caer, nieve-vaiven;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+@keyframes nieve-caer {
+  from { top: -10px; }
+  to { top: 105%; }
+}
+
+@keyframes nieve-vaiven {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(8px); }
+}
+
+.guirnalda {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.guirnalda-hero { height: 26px; }
+
+.guirnalda-menu { height: 18px; opacity: 0.9; }
+
+.guirnalda-cable {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.bombillo {
+  animation: bombillo-brillo 2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+
+@keyframes bombillo-brillo {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+/* La guirnalda va pegada arriba: el saludo baja un poco para no chocar. */
+.navidad .hero { padding-top: 38px; }
+
+/* El brillo de la esquina se vuelve dorado, como una luz calida. */
+.navidad .hero::after {
+  background: radial-gradient(circle, rgba(255, 195, 0, 0.2) 0%, rgba(255, 195, 0, 0) 70%);
+}
+
+.hero-navidad {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero-navidad::before {
+  content: '✦';
+  color: #ffd24d;
+}
+
+@media (max-width: 480px) {
+  .hero-navidad-extra { display: none; }
+}
+
+.navidad-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px 0;
+  border: none;
+  background: none;
+  color: #b8ccdb;
+  font-family: inherit;
+  font-size: 0.74rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navidad-btn:hover { color: #fff; text-decoration: underline; }
+
+.navidad-btn:focus-visible { outline: 2px solid #7fd3ff; outline-offset: 2px; }
+
+/* Sin movimiento: la nieve queda quieta, repartida a lo alto, y las luces
+   encendidas sin titilar. */
+@media (prefers-reduced-motion: reduce) {
+  .nieve span {
+    animation: none;
+    top: var(--y-quieto, 50%);
+  }
+  .bombillo { animation: none; opacity: 0.9; }
+}
+
