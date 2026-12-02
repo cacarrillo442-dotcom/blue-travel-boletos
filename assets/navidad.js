@@ -11,6 +11,37 @@
 (function () {
   const LLAVE = 'blue-navidad-apagada';
   const COPOS_HERO = 26;
+
+  // Santa en su trineo con un reno, mirando a la derecha como el avion y
+  // dibujado alrededor del mismo origen (0,0): asi usa la misma ruta y la
+  // misma animacion que ya vuelan en Inicio y en la entrada. Todo es relleno
+  // (las riendas, patas y cuernos son tiras finas) porque el avion se pinta
+  // solo con fill.
+  const TRINEO = [
+    // patin con punta curva y soportes
+    'M-39 10.2 L-6 10.2 Q-2 10.2 -2 7 Q-2 4.8 -4 4.8 L-4 6 Q-3.2 6 -3.2 7 Q-3.2 9 -6 9 L-39 9 Z',
+    'M-33 6.5 h1.3 v3 h-1.3 Z M-12 6.5 h1.3 v3 h-1.3 Z',
+    // trineo de respaldo alto y saco de regalos
+    'M-38 7 L-38 -6 Q-38 -9 -35 -9 Q-33 -9 -33 -6 L-33 -2 L-14 -2 Q-8 -2 -6 2 L-5 4 Q-4.5 7 -8 7 Z',
+    'M-37.5 -8.5 Q-39 -15 -34 -16 Q-29.5 -15 -31 -8.5 Z',
+    // Santa: cuerpo, cabeza y gorro con pompon
+    'M-30 -2 Q-30 -10 -24 -10 Q-18 -10 -18 -2 Z',
+    'M-26.8 -12.5 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0 Z',
+    'M-27.2 -13.2 Q-24 -19.5 -18 -16.2 L-17.4 -14.8 Q-20.5 -15.8 -21.6 -13.2 Z',
+    'M-18.4 -14.6 a1.2 1.2 0 1 0 2.4 0 a1.2 1.2 0 1 0 -2.4 0 Z',
+    // riendas
+    'M-19 -5.6 L22 -2.2 L22 -1.2 L-19 -4.6 Z',
+    // reno saltando: cuerpo, cuello, cabeza, oreja, cuernos, patas y cola
+    'M13.5 -1 a7.5 3.2 0 1 0 15 0 a7.5 3.2 0 1 0 -15 0 Z',
+    'M25.5 -3 L28.5 -8.5 L30.5 -7.5 L28 -1.5 Z',
+    'M28 -9.5 Q30 -11 33 -9.5 L35 -8 Q35 -6.8 33.5 -7 L30.5 -7 Z',
+    'M29 -10 L27.4 -11.8 L30 -10.7 Z',
+    'M29.2 -10.2 L27.6 -16 L28.6 -16.2 L30.2 -10.4 Z',
+    'M28.3 -13.2 L31 -15.6 L31.6 -14.9 L28.8 -12.4 Z M28 -14.6 L25.4 -16.4 L25.8 -17.1 L28.4 -15.4 Z',
+    'M26 0.5 L31 3 L30.5 4 L25.4 1.8 Z M25 1 L29.5 5 L28.8 5.8 L24.2 2 Z',
+    'M16 0.5 L10 3.5 L10.6 4.4 L16.6 1.8 Z M17 1.2 L12 5.6 L12.8 6.3 L17.8 2.3 Z',
+    'M13.6 -2 L11.6 -3.6 L12.4 -4.3 L14.2 -2.8 Z',
+  ].join(' ');
   const COPOS_ENTRADA = 40;
 
   function enTemporada(hoy) {
@@ -122,8 +153,24 @@
     }
   }
 
+  // Los aviones de Inicio y de la entrada se vuelven trineos; se guarda su
+  // dibujo para devolverlo al apagar.
+  function trineos(prendido) {
+    document.querySelectorAll('.hero-cielo .avion, .gate-cielo .avion').forEach((a) => {
+      if (prendido) {
+        if (!a.dataset.dOriginal) a.dataset.dOriginal = a.getAttribute('d');
+        a.setAttribute('d', TRINEO);
+        a.classList.add('trineo');
+      } else if (a.dataset.dOriginal) {
+        a.setAttribute('d', a.dataset.dOriginal);
+        a.classList.remove('trineo');
+      }
+    });
+  }
+
   function prender() {
     document.documentElement.classList.add('navidad');
+    trineos(true);
     nieve(document.querySelector('.hero'), COPOS_HERO);
     nieve(document.getElementById('appGate'), COPOS_ENTRADA);
     guirnalda(document.querySelector('.hero'), 'guirnalda-hero', 18);
@@ -133,6 +180,7 @@
 
   function apagar() {
     document.documentElement.classList.remove('navidad');
+    trineos(false);
     document.querySelectorAll('.nieve, .guirnalda, .hero-navidad').forEach((n) => n.remove());
   }
 

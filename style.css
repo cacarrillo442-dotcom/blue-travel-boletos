@@ -5118,6 +5118,26 @@ body.barra-plegada .sidebar-nav .tab-btn.tab-sub::after {
   to { opacity: 1; }
 }
 
+/* El avion se vuelve el trineo de Santa (ver navidad.js) y su estela se
+   vuelve dorada, como polvo de estrellas. */
+.navidad .estela {
+  stroke: rgba(255, 210, 77, 0.45);
+}
+
+.navidad .hero .estela {
+  stroke: rgba(255, 210, 77, 0.32);
+}
+
+.avion.trineo {
+  fill: rgba(255, 255, 255, 0.92);
+}
+
+.hero .avion.trineo {
+  fill: rgba(255, 255, 255, 0.8);
+  /* Mas grande que el avion: con reno y todo, a ese tamano no se distinguia. */
+  scale: 1.3;
+}
+
 /* La guirnalda va pegada arriba: el saludo baja un poco para no chocar. */
 .navidad .hero { padding-top: 38px; }
 
