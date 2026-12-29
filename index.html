@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/logo.png" />
 <!-- La sella bin/publicar.sh en cada despliegue. La app la compara contra
      version.json para saber si hay algo mas nuevo publicado. -->
-<meta name="app-version" content="20261201-232357" />
+<meta name="app-version" content="20261229-164610" />
 
 <!-- Instalable como programa: en el Mac con Safari → Archivo → Añadir al Dock,
      y en el iPhone con Compartir → Añadir a pantalla de inicio. Las rutas van
@@ -23,8 +23,8 @@
 <meta name="apple-mobile-web-app-title" content="Blue Travel" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20261201-232357" />
-<script src="assets/tema.js?v=20261201-232357"></script>
+<link rel="stylesheet" href="style.css?v=20261229-164610" />
+<script src="assets/tema.js?v=20261229-164610"></script>
 </head>
 <body>
 
@@ -877,6 +877,7 @@
 
     <section class="card">
       <h3>Vuelos</h3>
+      <p class="hint">Si la ida y el regreso son con la misma aerolínea y la misma reserva, llena solo esta fila. Si cambian (por ejemplo, LATAM de ida y JetSMART de regreso), llénalos en cada tramo y deja esta fila vacía.</p>
       <div class="grid-3">
         <label>Aerolínea <input type="text" id="pvAerolinea" /></label>
         <label>Código de reserva <input type="text" id="pvCodigo" /></label>
@@ -894,6 +895,11 @@
         <label>Duración <input type="text" id="pvIdaDuracion" placeholder="Ej. 3 h 48 min" /></label>
       </div>
       <label>Horarios y detalle <input type="text" id="pvIdaDetalle" placeholder="Sale 12:40 p. m. de ... · llega 5:28 p. m. a ... · Económica" /></label>
+      <div class="grid-3">
+        <label>Aerolínea de este tramo <input type="text" id="pvIdaAerolinea" placeholder="Solo si es distinta" /></label>
+        <label>Reserva de este tramo <input type="text" id="pvIdaReserva" placeholder="Solo si es distinta" /></label>
+        <label>Equipaje de este tramo <input type="text" id="pvIdaEquipaje" placeholder="Solo si es distinto" /></label>
+      </div>
       <h3>Regreso</h3>
       <div class="grid-3">
         <label>Fecha <input type="date" id="pvRegFecha" /></label>
@@ -906,6 +912,11 @@
         <label>Duración <input type="text" id="pvRegDuracion" /></label>
       </div>
       <label>Horarios y detalle <input type="text" id="pvRegDetalle" /></label>
+      <div class="grid-3">
+        <label>Aerolínea de este tramo <input type="text" id="pvRegAerolinea" placeholder="Solo si es distinta" /></label>
+        <label>Reserva de este tramo <input type="text" id="pvRegReserva" placeholder="Solo si es distinta" /></label>
+        <label>Equipaje de este tramo <input type="text" id="pvRegEquipaje" placeholder="Solo si es distinto" /></label>
+      </div>
     </section>
 
     <section class="card">
@@ -2125,53 +2136,53 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
         integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/logo-animado.js?v=20261201-232357"></script>
-<script src="assets/guardado-pendiente.js?v=20261201-232357"></script>
-<script src="assets/nombres-archivo.js?v=20261201-232357"></script>
-<script src="assets/iconos.js?v=20261201-232357"></script>
-<script src="assets/version.js?v=20261201-232357"></script>
-<script src="assets/trm.js?v=20261201-232357"></script>
+<script src="assets/logo-animado.js?v=20261229-164610"></script>
+<script src="assets/guardado-pendiente.js?v=20261229-164610"></script>
+<script src="assets/nombres-archivo.js?v=20261229-164610"></script>
+<script src="assets/iconos.js?v=20261229-164610"></script>
+<script src="assets/version.js?v=20261229-164610"></script>
+<script src="assets/trm.js?v=20261229-164610"></script>
 <script src="assets/logo-blue-data.js"></script>
 <script src="assets/logo-white-data.js"></script>
-<script src="assets/catalog-data.js?v=20261201-232357"></script>
-<script src="assets/country-codes-data.js?v=20261201-232357"></script>
+<script src="assets/catalog-data.js?v=20261229-164610"></script>
+<script src="assets/country-codes-data.js?v=20261229-164610"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
         integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/obligaciones-datos.js?v=20261201-232357"></script>
-<script src="assets/obligaciones.js?v=20261201-232357"></script>
-<script src="assets/sales-parse.js?v=20261201-232357"></script>
-<script src="assets/cupon-imagen.js?v=20261201-232357"></script>
-<script src="app.js?v=20261201-232357"></script>
-<script src="assets/nav-grupos.js?v=20261201-232357"></script>
-<script src="assets/marca.js?v=20261201-232357"></script>
-<script src="assets/vuelos-bloque.js?v=20261201-232357"></script>
-<script src="assets/capturas-formulario.js?v=20261201-232357"></script>
-<script src="assets/lector-capturas.js?v=20261201-232357"></script>
-<script src="assets/catalogo.js?v=20261201-232357"></script>
-<script src="assets/paquetes.js?v=20261201-232357"></script>
-<script src="assets/paquetes-capturas.js?v=20261201-232357"></script>
-<script src="assets/cotizaciones-capturas.js?v=20261201-232357"></script>
-<script src="assets/borradores.js?v=20261201-232357"></script>
-<script src="assets/navidad.js?v=20261201-232357"></script>
-<script src="assets/inicio.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-clients.js?v=20261201-232357"></script>
-<script src="assets/clientes-autocompletar.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-catalog.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-numeracion.js?v=20261201-232357"></script>
-<script src="assets/cupones-reglas.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-cupones.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-history.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-sales.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-respaldo.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-trips.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-obligaciones.js?v=20261201-232357"></script>
-<script src="assets/plan.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-plan.js?v=20261201-232357"></script>
-<script src="assets/lector-expedia.js?v=20261201-232357"></script>
-<script src="assets/paquete-resumen.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-paquetes.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-links.js?v=20261201-232357"></script>
-<script type="module" src="assets/firebase-gate.js?v=20261201-232357"></script>
+<script src="assets/obligaciones-datos.js?v=20261229-164610"></script>
+<script src="assets/obligaciones.js?v=20261229-164610"></script>
+<script src="assets/sales-parse.js?v=20261229-164610"></script>
+<script src="assets/cupon-imagen.js?v=20261229-164610"></script>
+<script src="app.js?v=20261229-164610"></script>
+<script src="assets/nav-grupos.js?v=20261229-164610"></script>
+<script src="assets/marca.js?v=20261229-164610"></script>
+<script src="assets/vuelos-bloque.js?v=20261229-164610"></script>
+<script src="assets/capturas-formulario.js?v=20261229-164610"></script>
+<script src="assets/lector-capturas.js?v=20261229-164610"></script>
+<script src="assets/catalogo.js?v=20261229-164610"></script>
+<script src="assets/paquetes.js?v=20261229-164610"></script>
+<script src="assets/paquetes-capturas.js?v=20261229-164610"></script>
+<script src="assets/cotizaciones-capturas.js?v=20261229-164610"></script>
+<script src="assets/borradores.js?v=20261229-164610"></script>
+<script src="assets/navidad.js?v=20261229-164610"></script>
+<script src="assets/inicio.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-clients.js?v=20261229-164610"></script>
+<script src="assets/clientes-autocompletar.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-catalog.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-numeracion.js?v=20261229-164610"></script>
+<script src="assets/cupones-reglas.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-cupones.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-history.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-sales.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-respaldo.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-trips.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-obligaciones.js?v=20261229-164610"></script>
+<script src="assets/plan.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-plan.js?v=20261229-164610"></script>
+<script src="assets/lector-expedia.js?v=20261229-164610"></script>
+<script src="assets/paquete-resumen.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-paquetes.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-links.js?v=20261229-164610"></script>
+<script type="module" src="assets/firebase-gate.js?v=20261229-164610"></script>
 </body>
 </html>

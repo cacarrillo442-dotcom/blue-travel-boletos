@@ -60,6 +60,11 @@ function leerFormulario() {
     tipo: val(`pv${n}Tipo`),
     duracion: val(`pv${n}Duracion`),
     detalle: val(`pv${n}Detalle`),
+    // Por tramo, cuando la ida y el regreso van con distinta aerolinea o
+    // reserva (LATAM de ida, JetSMART de regreso). Vacios, vale lo general.
+    aerolinea: val(`pv${n}Aerolinea`),
+    reserva: val(`pv${n}Reserva`),
+    equipaje: val(`pv${n}Equipaje`),
   });
   return {
     fechaVenta: val('pvFechaVenta'),
@@ -132,6 +137,7 @@ function llenarFormulario(p) {
     pon(`pv${n}Fecha`, t.fecha); pon(`pv${n}Origen`, t.origen); pon(`pv${n}Destino`, t.destino);
     pon(`pv${n}Vuelo`, t.vuelo); pon(`pv${n}Tipo`, t.tipo); pon(`pv${n}Duracion`, t.duracion);
     pon(`pv${n}Detalle`, t.detalle);
+    pon(`pv${n}Aerolinea`, t.aerolinea); pon(`pv${n}Reserva`, t.reserva); pon(`pv${n}Equipaje`, t.equipaje);
   });
 
   const h = p.hotel || {};

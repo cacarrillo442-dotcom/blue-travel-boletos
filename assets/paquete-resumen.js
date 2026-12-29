@@ -256,15 +256,24 @@
       const SEP = 3;
       const w = tramos.length > 1 ? (ANCHO - SEP) / 2 : ANCHO;
       const principal = (t) => [t.vuelo && `Vuelo ${t.vuelo}`, t.tipo, t.duracion].filter(Boolean).join(' · ');
+      // Aerolinea, reserva y equipaje pueden venir por tramo (LATAM de ida,
+      // JetSMART de regreso). El equipaje igual en los dos se dice una vez,
+      // abajo; distinto, va en cada tarjeta.
+      const equipajes = tramos.map((t) => t.equipaje).filter(Boolean);
+      const equipajeComun = equipajes.length === tramos.length && new Set(equipajes).size === 1 ? equipajes[0] : '';
+      const extra = (t) => [t.reserva && `Reserva ${t.reserva}`, !equipajeComun && t.equipaje].filter(Boolean).join(' · ');
       const alto = Math.max(...tramos.map((t) => 19
-        + altoTexto(principal(t), w - 10, 9, true) + altoTexto(t.detalle, w - 10, 8, false))) + 2;
+        + altoTexto(principal(t), w - 10, 9, true) + altoTexto(t.detalle, w - 10, 8, false)
+        + (extra(t) ? altoTexto(extra(t), w - 10, 8, false) + 0.5 : 0))) + 2;
 
-      seccion(`Vuelos${v.aerolinea ? ` · ${v.aerolinea}` : ''}`, alto);
+      const aerolineasTramo = [...new Set(tramos.map((t) => t.aerolinea).filter(Boolean))];
+      const aerolineas = aerolineasTramo.length ? aerolineasTramo.join(' y ') : v.aerolinea;
+      seccion(`Vuelos${aerolineas ? ` · ${aerolineas}` : ''}`, alto);
       tramos.forEach((t, i) => {
         const x = MARGIN + i * (w + SEP);
         caja(x, y, w, alto);
         const dia = fechaConDia(t.fecha);
-        escribir(`${t.titulo}${dia ? ` · ${dia}` : ''}`.toUpperCase(), x + 5, y + 5.5,
+        escribir(`${t.titulo}${dia ? ` · ${dia}` : ''}${t.aerolinea ? ` · ${t.aerolinea}` : ''}`.toUpperCase(), x + 5, y + 5.5,
           { tam: 6.5, negrita: true, color: PRIMARY_2, aire: 0.2 });
         escribir(t.origen || '-', x + 5, y + 13.5, { tam: 17, negrita: true, color: PRIMARY });
         escribir(t.destino || '-', x + w - 5, y + 13.5, { tam: 17, negrita: true, color: PRIMARY, alinear: 'right' });
@@ -278,11 +287,18 @@
         doc.line(ini, y + 11.5, fin, y + 11.5);
         doc.setLineDashPattern([], 0);
         const h = escribir(principal(t), x + 5, y + 18.5, { tam: 9, negrita: true, color: TINTA, ancho: w - 10 });
-        escribir(t.detalle, x + 5, y + 18.5 + h + 0.3, { tam: 8, color: APAGADO, ancho: w - 10 });
+        const hd = escribir(t.detalle, x + 5, y + 18.5 + h + 0.3, { tam: 8, color: APAGADO, ancho: w - 10 });
+        if (extra(t)) {
+          escribir(extra(t), x + 5, y + 18.5 + h + 0.3 + (t.detalle ? hd + 0.5 : 0), { tam: 8, negrita: true, color: TINTA, ancho: w - 10 });
+        }
       });
       y += alto + 2.5;
-      const nota = [v.codigo && `Código de reserva de la aerolínea: ${v.codigo}`, v.equipaje]
-        .filter(Boolean).join(' · ');
+      // Lo general solo si los tramos no traen lo suyo: si no, saldria repetido.
+      const hayReservaPorTramo = tramos.some((t) => t.reserva);
+      const nota = [
+        !hayReservaPorTramo && v.codigo && `Código de reserva de la aerolínea: ${v.codigo}`,
+        equipajeComun || (!equipajes.length && v.equipaje),
+      ].filter(Boolean).join(' · ');
       if (nota) {
         asegurar(altoTexto(nota, ANCHO, 8) + 3);
         y += 1;
